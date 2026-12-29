@@ -12,7 +12,7 @@ set(APP_TYPE "Activity")
 # there before the app is first opened. It exits after 5 s with no GUI.
 set(APP_AUTOSTART On)
 set(DEV_ID "UNA")
-set(APP_ID "338DFC4BC9933482")
+set(APP_ID "E5E3EAFAE6C46CE3")
 set(RESOURCES_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../../../Resources")
 set(OUTPUT_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../../../Output")
 set(LIBS_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../../Libs")

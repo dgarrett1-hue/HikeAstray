@@ -69,7 +69,7 @@ target_compile_definitions(HikeAstraySimulator PRIVATE
     ${UNA_SDK_DEFINES_SIMULATOR}
     ${UNA_SDK_DEFINES_GUI_LVGL}
     "LV_MEM_SIZE=(56U*1024U)"   # as in HikeAstray-CMake/CMakeLists.txt
-    APP_ID="338DFC4BC9933482"
+    APP_ID="E5E3EAFAE6C46CE3"
     DEV_ID="UNA Simulator"
     BUILD_VERSION="1.0.0-sim"
 )
