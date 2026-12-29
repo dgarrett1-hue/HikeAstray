@@ -1,0 +1,8 @@
+# Hikes the sample route, strays 120 m from it and comes back. From build/bin:
+#   ./HikeAstraySimulator --script ../../sample/off-route.txt --fs-root ../../sample
+0       gps replay off-route.csv
+0       gps fix on
+5000    click R1                # start the hike
+40000   screenshot off-route    # the warning, with the Mute button
+70000   screenshot back
+75000   exit

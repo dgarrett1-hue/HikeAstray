@@ -1,0 +1,24 @@
+{
+  "fonts": [
+    {"name": "poppins_italic_18",   "file": "src/fonts/Poppins-Italic.ttf",   "size": 18, "range": "0x20-0x7E,0xA0-0x17F,0x2026"},
+    {"name": "poppins_medium_18",   "file": "src/fonts/Poppins-Medium.ttf",   "size": 18, "range": "0x20-0x7E,0xA0-0x17F,0x2026"},
+    {"name": "poppins_medium_25",   "file": "src/fonts/Poppins-Medium.ttf",   "size": 25, "range": "0x20-0x7E,0x2026"},
+    {"name": "poppins_regular_18",  "file": "src/fonts/Poppins-Regular.ttf",  "size": 18, "range": "0x20-0x7E,0x2026"},
+    {"name": "poppins_semibold_20", "file": "src/fonts/Poppins-SemiBold.ttf", "size": 20, "range": "0x20-0x7E,0xA0-0x17F,0x2026"},
+    {"name": "poppins_semibold_25", "file": "src/fonts/Poppins-SemiBold.ttf", "size": 25, "range": "0x20-0x7E,0x2026"},
+    {"name": "poppins_semibold_30", "file": "src/fonts/Poppins-SemiBold.ttf", "size": 30, "range": "0x20-0x7E,0x2026"},
+    {"name": "poppins_semibold_35", "file": "src/fonts/Poppins-SemiBold.ttf", "size": 35, "range": "0x20-0x7E,0x2026"},
+    {"name": "poppins_semibold_40", "file": "src/fonts/Poppins-SemiBold.ttf", "size": 40, "range": "0x20-0x3A"},
+    {"name": "poppins_semibold_60", "file": "src/fonts/Poppins-SemiBold.ttf", "size": 60, "range": "0x20-0x3A"}
+  ],
+  "images": [
+    {"name": "img_circlecross_50x50", "file": "src/images/CircleCross_50x50.png", "format": "A8"},
+    {"name": "img_circletick_50x50",  "file": "src/images/CircleTick_50x50.png",  "format": "A8"},
+    {"name": "img_heart_30x30",       "file": "src/images/Heart_30x30.png",       "format": "RGB565A8"},
+    {"name": "img_pause_14x14",       "file": "src/images/Pause_14x14.png",       "format": "A8"},
+    {"name": "img_sensorgpslight",    "file": "src/images/SensorGpsLight.png",    "format": "A8"},
+    {"name": "img_sensorhrlight",     "file": "src/images/SensorHrLight.png",     "format": "A8"},
+    {"name": "img_tickgreen_22x17",   "file": "src/images/TickGreen_22x17.png",   "format": "A8"},
+    {"name": "img_walkingman_26x30",  "file": "src/images/WalkingMan_26x30.png",  "format": "RGB565A8"}
+  ]
+}

@@ -1,0 +1,11 @@
+# Build output
+/build/
+/build-tests/
+build/
+sim-out/
+*.uapp
+*.elf
+*.map
+
+# macOS
+.DS_Store
