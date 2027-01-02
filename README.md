@@ -49,7 +49,8 @@ only; on the map, use **Lap** in the pause menu.
 ### Map files
 
 With a map file the ground is coloured by height, and lakes, streams, roads and trails
-are drawn under the route. Make one on a computer with HikeAstray-Maps, and copy it to
+are drawn under the route. Make one on a computer with
+[HikeAstray-Maps](https://github.com/dgarrett1-hue/HikeAstray-Maps), and copy it to
 `Apps/HikeAstray/Routes/` beside its route, under the same name: `My hike.gpx` and
 `My hike.hmap`. Without one the background is plain.
 
