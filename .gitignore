@@ -10,5 +10,8 @@ sim-out/
 # macOS
 .DS_Store
 
-# Your own routes: they show where you walk
+# Your own routes and their maps: they show where you walk
 *.gpx
+*.hmap
+# The made-up map the tests read
+!/Tests/data/tiny.hmap
