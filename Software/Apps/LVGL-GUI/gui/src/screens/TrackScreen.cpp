@@ -25,6 +25,11 @@ namespace
 constexpr int32_t kTimeY       = 63;
 constexpr int32_t kMeridiemY   = 105;
 constexpr int32_t kMeridiemGap = 5;
+
+// Where heights have their units, unless the number is long.
+constexpr int32_t kOverviewElevUnitsX = 165;
+constexpr int32_t kLapAscentUnitsX    = 163;
+constexpr int32_t kElevationUnitsX    = 160;
 } // namespace
 
 TrackScreen::TrackScreen(Model& model)
@@ -73,7 +78,7 @@ void TrackScreen::buildFaceOverview()
     mAvgPaceValue = Theme::label(f, F::SemiBold35, Strings::kNoValue, 51, 111, 140);
     Theme::hline(f, 35, 159, 170);
     mOverviewElev      = Theme::label(f, F::SemiBold35, "0", 70, 165, 100);
-    mOverviewElevUnits = Theme::label(f, F::Regular18, Strings::kM, 165, 183, 49, LV_TEXT_ALIGN_LEFT);
+    mOverviewElevUnits = Theme::label(f, F::Regular18, Strings::kM, kOverviewElevUnitsX, 183, 49, LV_TEXT_ALIGN_LEFT);
     Theme::label(f, F::Italic18, "Elevation", 75, 204, 91);
 }
 
@@ -82,14 +87,14 @@ void TrackScreen::buildFaceElevation()
     lv_obj_t* f = mFaces[FaceId::ID_TRACK3] = Theme::container(mRoot, 0, 0, 240, 240);
     Theme::label(f, F::Italic18, "Lap Ascent", 60, 10, 120);
     mLapAscentValue = Theme::label(f, F::SemiBold40, "0", 70, 29, 100);
-    mLapAscentUnits = Theme::label(f, F::Regular18, Strings::kM, 163, 52, 45, LV_TEXT_ALIGN_LEFT);
+    mLapAscentUnits = Theme::label(f, F::Regular18, Strings::kM, kLapAscentUnitsX, 52, 45, LV_TEXT_ALIGN_LEFT);
     Theme::hline(f, 35, 79, 170);
     Theme::label(f, F::Italic18, "Total Ascent", 60, 88, 120);
     mTotalAscentValue = Theme::label(f, F::SemiBold35, "0", 70, 111, 100);
-    mTotalAscentUnits = Theme::label(f, F::Regular18, Strings::kM, 160, 128, 45, LV_TEXT_ALIGN_LEFT);
+    mTotalAscentUnits = Theme::label(f, F::Regular18, Strings::kM, kElevationUnitsX, 128, 45, LV_TEXT_ALIGN_LEFT);
     Theme::hline(f, 35, 159, 170);
     mElevationValue = Theme::label(f, F::SemiBold35, "0", 70, 162, 100);
-    mElevationUnits = Theme::label(f, F::Regular18, Strings::kM, 160, 180, 45, LV_TEXT_ALIGN_LEFT);
+    mElevationUnits = Theme::label(f, F::Regular18, Strings::kM, kElevationUnitsX, 180, 45, LV_TEXT_ALIGN_LEFT);
     Theme::label(f, F::Italic18, "Elevation", 70, 204, 100);
 }
 
@@ -301,16 +306,12 @@ void TrackScreen::onTrackData(const Track::Data& data)
     // Elevation, on the overview face too
     const char* units = Fmt::elevationUnits(mIsImperial);
     Fmt::elevation(buf, sizeof(buf), data.elevation, mIsImperial);
-    lv_label_set_text(mOverviewElev, buf);
-    lv_label_set_text(mElevationValue, buf);
+    Theme::setValue(mOverviewElev, buf, mOverviewElevUnits, units, kOverviewElevUnitsX);
+    Theme::setValue(mElevationValue, buf, mElevationUnits, units, kElevationUnitsX);
     Fmt::elevation(buf, sizeof(buf), data.lapAscent, mIsImperial);
-    lv_label_set_text(mLapAscentValue, buf);
+    Theme::setValue(mLapAscentValue, buf, mLapAscentUnits, units, kLapAscentUnitsX);
     Fmt::elevation(buf, sizeof(buf), data.ascent, mIsImperial);
-    lv_label_set_text(mTotalAscentValue, buf);
-    lv_label_set_text(mOverviewElevUnits, units);
-    lv_label_set_text(mElevationUnits, units);
-    lv_label_set_text(mLapAscentUnits, units);
-    lv_label_set_text(mTotalAscentUnits, units);
+    Theme::setValue(mTotalAscentValue, buf, mTotalAscentUnits, units, kElevationUnitsX);
 
     mHrSource = data.hrSource;
     updateHrIcon();

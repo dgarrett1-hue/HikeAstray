@@ -14,6 +14,12 @@
 
 using F = Theme::Font;
 
+namespace
+{
+// Where the elevation gain has its units, unless the number is long.
+constexpr int32_t kElevationUnitsX = 192;
+} // namespace
+
 TrackSummaryScreen::TrackSummaryScreen(Model& model)
     : Screen(model)
 {
@@ -48,8 +54,8 @@ void TrackSummaryScreen::buildFaceOverview()
     mTimer = Theme::label(f, F::SemiBold25, "0:00:00", 87, 173, 117);
     Theme::label(f, F::Medium18, "TIMER", 34, 179, 51);
     Theme::hline(f, 25, 166, 190);
-    mElevationUnits = Theme::label(f, F::Regular18, Strings::kM, 184, 133, 45, LV_TEXT_ALIGN_LEFT);
-    mElevation      = Theme::label(f, F::SemiBold25, "0", 118, 127, 78);
+    mElevationUnits = Theme::label(f, F::Regular18, Strings::kM, kElevationUnitsX, 133, 45, LV_TEXT_ALIGN_LEFT);
+    mElevation      = Theme::label(f, F::SemiBold25, "0", 126, 127, 78);
     Theme::label(f, F::Medium18, "ELEV. GAIN", 29, 133, 100);
     Theme::hline(f, 25, 120, 190);
     mOverviewUnits    = Theme::label(f, F::Regular18, Strings::kKm, 178, 73, 45, LV_TEXT_ALIGN_LEFT);
@@ -103,8 +109,7 @@ void TrackSummaryScreen::setSummary(const ActivitySummary& s)
     lv_label_set_text(mOverviewUnits, Fmt::units(mIsImperial));
 
     Fmt::elevation(buf, sizeof(buf), s.elevation, mIsImperial);
-    lv_label_set_text(mElevation, buf);
-    lv_label_set_text(mElevationUnits, Fmt::elevationUnits(mIsImperial));
+    Theme::setValue(mElevation, buf, mElevationUnits, Fmt::elevationUnits(mIsImperial), kElevationUnitsX);
     Fmt::hms(buf, sizeof(buf), s.time);
     lv_label_set_text(mTimer, buf);
 

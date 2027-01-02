@@ -70,6 +70,10 @@ inline lv_obj_t* label(lv_obj_t* parent, Font f, const char* text,
     return SDK::LVGL::Draw::label(parent, font(f), text, x, y, w, align, color);
 }
 
+/// Set a centred value and the units to its right. The units are at @p unitsX,
+/// or further right when the value is too long for that.
+void setValue(lv_obj_t* value, const char* text, lv_obj_t* units, const char* unitsText, int32_t unitsX);
+
 } // namespace Theme
 
 #endif // THEME_HPP
