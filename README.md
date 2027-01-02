@@ -46,13 +46,26 @@ up; when you stand still the map keeps its last direction.
 seven levels, from 50 m to 5 km around you. R2 marks laps on the other pages
 only; on the map, use **Lap** in the pause menu.
 
+### Map files
+
+With a map file the ground is coloured by height, and lakes, streams, roads and trails
+are drawn under the route. Make one on a computer with HikeAstray-Maps, and copy it to
+`Apps/HikeAstray/Routes/` beside its route, under the same name: `My hike.gpx` and
+`My hike.hmap`. Without one the background is plain.
+
+- The map covers 1 km each side of the route at the three nearest zoom levels, 2 km at
+  the next two and 6 km at the widest two. Further away, a nearer view uses the
+  coarser map.
+- The map is read when it is first shown in a hike. It needs about 95 KB of memory while
+  the hike lasts; if there is not enough, the background is plain.
+
 To build on it:
 
-- **Topographic colours:** write another `MapBackground`
-  (`gui/widgets/MapBackground.hpp`) and give it to `RouteMap::setBackground()`.
-  Its `draw()` gets the area to fill, the zoom level, and a projection that gives
-  the coordinates under any pixel. The app has no elevation data yet.
-- **Zoom levels:** edit the table in `gui/model/MapZoom.hpp`.
+- **Colours and line widths:** the tables in `gui/src/widgets/MapPainter.cpp`. Keep
+  HikeAstray-Maps' previews (`hikemap/preview.py`) in step.
+- **Another background:** write a `MapBackground` (`gui/widgets/MapBackground.hpp`) and
+  give it to `RouteMap::setBackground()`.
+- **Zoom levels:** edit the table in `gui/model/MapZoom.hpp`, and the line widths with it.
 
 ## Building
 

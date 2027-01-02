@@ -23,6 +23,12 @@ Copyright (c) 2026 UNA Watch Ltd
 
 MIT License, below.
 
+MAP DATA
+
+Roads, trails and water: (c) OpenStreetMap contributors, Open Database License: openstreetmap.org/copyright
+
+Elevation: Terrain Tiles on AWS. Sources: github.com/tilezen/joerd
+
 Also included, under the MIT License:
 
 LVGL

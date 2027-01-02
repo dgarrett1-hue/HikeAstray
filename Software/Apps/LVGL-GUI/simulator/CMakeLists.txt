@@ -71,7 +71,7 @@ target_compile_definitions(HikeAstraySimulator PRIVATE
     "LV_MEM_SIZE=(56U*1024U)"   # as in HikeAstray-CMake/CMakeLists.txt
     APP_ID="E5E3EAFAE6C46CE3"
     DEV_ID="UNA Simulator"
-    BUILD_VERSION="1.0.1-sim"
+    BUILD_VERSION="1.1.0-sim"
 )
 
 find_package(Threads REQUIRED)

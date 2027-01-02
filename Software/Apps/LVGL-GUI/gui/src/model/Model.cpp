@@ -24,6 +24,7 @@ Model::Model()
     : modelListener(nullptr)
     , mKernel(SDK::KernelProviderGUI::GetInstance().getKernel())
     , mVariant(mKernel)
+    , mMapFile(mKernel)
 {
     SDK::LVGL::Port::GetInstance().setAppLifeCycleCallback(this);
     SDK::LVGL::Port::GetInstance().setCustomMessageHandler(this);
@@ -152,6 +153,9 @@ void Model::muteRoute(bool mute)
 // Map
 void Model::showMap(bool show)
 {
+    if (show) {
+        mMapFile.open(mSettings.routeFile);
+    }
     SDK::send_msg<CustomMessage::MapRequest>(mKernel, show ? MapZoom::kLevels[mMapZoom].radiusM : 0.0f);
 }
 
@@ -204,6 +208,7 @@ bool Model::trackStart()
     mStartPending = true;   // until the service reports the track's state
     mRouteAlert   = RouteEvent::None;
     mMapView.valid = false;
+    mMapFile.close();   // the files may have changed since the last hike
     return true;
 }
 
@@ -241,11 +246,13 @@ void Model::saveLap()
 
 void Model::saveTrack()
 {
+    mMapFile.close();
     SDK::send_msg<CustomMessage::TrackStop>(mKernel, false);
 }
 
 void Model::discardTrack()
 {
+    mMapFile.close();
     SDK::send_msg<CustomMessage::TrackStop>(mKernel, true);
 }
 

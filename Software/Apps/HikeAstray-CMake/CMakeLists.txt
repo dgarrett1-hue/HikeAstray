@@ -43,7 +43,7 @@ project(${APP_NAME})
 # Set up version. The project has no git tags to read it from: raise it here for
 # each release (or configure with -DBUILD_VERSION=A.B.C).
 if(NOT DEFINED BUILD_VERSION)
-    set(BUILD_VERSION "1.0.1")
+    set(BUILD_VERSION "1.1.0")
 endif()
 una_app_setup_version(BUILD_VERSION ${CMAKE_CURRENT_SOURCE_DIR})
 

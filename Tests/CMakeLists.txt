@@ -46,6 +46,7 @@ add_executable(app-tests
     # Tests in this folder
     GpxReader_test.cpp
     Map_test.cpp
+    MapFile_test.cpp
     OffRouteMonitor_test.cpp
     Route_test.cpp
     RouteLibrary_test.cpp
@@ -57,7 +58,10 @@ add_executable(app-tests
     "${APP_LIBS}/Sources/Route.cpp"
     "${APP_LIBS}/Sources/RouteLibrary.cpp"
     "${APP_LIBS}/Sources/SettingsSerializer.cpp"
+    "${APP_LIBS}/../Apps/LVGL-GUI/gui/src/model/MapFile.cpp"
+    "${APP_LIBS}/../Apps/LVGL-GUI/gui/src/widgets/MapPainter.cpp"
 )
+target_compile_definitions(app-tests PRIVATE TEST_DATA="${CMAKE_CURRENT_LIST_DIR}/data")
 target_include_directories(app-tests PRIVATE
     "${APP_LIBS}/Header"
     "${APP_LIBS}/../Apps/LVGL-GUI/gui/include"

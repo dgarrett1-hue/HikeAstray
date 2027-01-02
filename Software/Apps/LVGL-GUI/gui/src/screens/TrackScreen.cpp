@@ -122,7 +122,7 @@ lv_obj_t* mapHint(lv_obj_t* parent, F font, const char* text, int32_t x, int32_t
 void TrackScreen::buildFaceMap()
 {
     lv_obj_t* f = mFaces[FaceId::ID_MAP] = Theme::container(mRoot, 0, 0, 240, 240);
-    mMap = std::make_unique<Widgets::RouteMap>(f);
+    mMap = std::make_unique<Widgets::RouteMap>(f, mModel.getMapFile());
     mMapWaiting = mapHint(f, F::Medium18, "Waiting for GPS", 40, 104, 160, 32);
     mZoomIn     = mapHint(f, F::SemiBold25, "+", 27, 52, 34, 34);
     mZoomOut    = mapHint(f, F::SemiBold25, "-", 27, 154, 34, 34);

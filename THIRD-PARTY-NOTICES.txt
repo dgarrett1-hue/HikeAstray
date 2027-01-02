@@ -6,6 +6,15 @@ It is based on the Hiking example of the UNA SDK (https://github.com/UNAWatch/un
 and includes parts of that SDK and of the software below.
 
 ==============================================================================
+Map data, in the map files made by HikeAstray-Maps (none comes with the app)
+==============================================================================
+
+Roads, trails and water: (c) OpenStreetMap contributors, available under the
+Open Database License, https://www.openstreetmap.org/copyright
+Elevation: Terrain Tiles, https://registry.opendata.aws/terrain-tiles; its sources
+are listed at https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+==============================================================================
 UNA SDK, LVGL, coreJSON and printf: MIT License
 ==============================================================================
 

@@ -9,3 +9,6 @@ sim-out/
 
 # macOS
 .DS_Store
+
+# Your own routes: they show where you walk
+*.gpx

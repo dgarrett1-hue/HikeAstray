@@ -40,9 +40,9 @@ lv_point_precise_t precise(const MapProjection::Pixel& p)
 namespace Widgets
 {
 
-RouteMap::RouteMap(lv_obj_t* parent)
-    : mSolid(kBackground)
-    , mBackground(&mSolid)
+RouteMap::RouteMap(lv_obj_t* parent, MapFile& file)
+    : mTopo(file, kBackground)
+    , mBackground(&mTopo)
 {
     mCanvas = Theme::container(parent, 0, 0, 240, 240);
     lv_obj_add_event_cb(mCanvas, &RouteMap::drawCb, LV_EVENT_DRAW_MAIN, this);
@@ -64,6 +64,9 @@ void RouteMap::show(const MapView& view, const MapZoom::Level& zoom, bool imperi
     mView       = &view;
     mZoom       = &zoom;
     mProjection = MapProjection(view.centre, zoom.radiusM, view.headingKnown ? view.headingRad : 0.0f);
+    if (view.valid) {
+        mBackground->prepare(mProjection, zoom);
+    }
 
     const float   metres = imperial ? SDK::Utils::feetToMeters(zoom.scaleFt) : zoom.scaleM;
     const int32_t width  = lroundf(metres / mProjection.metresPerPixel);

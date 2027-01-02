@@ -3,10 +3,8 @@
  * @file    MapBackground.hpp
  * @brief   What the map draws beneath the route and the path.
  *
- * SolidBackground is the one in use. A topographic map is another class with
- * the same draw(): for each block of pixels in @p area it asks the
- * projection for the coordinates (toPosition()), looks up the elevation there,
- * and fills the block with that height's colour. Give it to
+ * TopoBackground shows the route's map file, and SolidBackground a plain colour.
+ * Another background is another class with the same draw(): give it to
  * RouteMap::setBackground() and nothing else has to change.
  ******************************************************************************
  */
@@ -24,6 +22,9 @@ class MapBackground
 {
 public:
     virtual ~MapBackground() = default;
+
+    /// The view has changed: get what draw() will need, such as from a file.
+    virtual void prepare(const MapProjection& /*projection*/, const MapZoom::Level& /*zoom*/) {}
 
     /// Fill @p area, in screen pixels. The screen is drawn in strips, so this
     /// is called several times a frame, each time for one strip: draw no more

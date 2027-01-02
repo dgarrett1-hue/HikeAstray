@@ -30,6 +30,7 @@
 #include "ActivitySummary.hpp"
 #include "Track.hpp"
 #include "gui/model/AppMenu.hpp"
+#include "gui/model/MapFile.hpp"
 #include "gui/model/MapZoom.hpp"
 
 // ---------------------------------------------------------------------------
@@ -126,6 +127,9 @@ public:
     void zoomMap(int levels);
     uint8_t getMapZoom() const { return mMapZoom; }
     const MapView& getMapView() const { return mMapView; }
+    /// The chosen route's map file; open from the map's first showing in a hike
+    /// to the hike's end, if there is one.
+    MapFile& getMapFile() { return mMapFile; }
 
     // Hold-to-confirm: which action the shared TrackHoldConfirm screen performs.
     enum class HoldConfirmMode { Finish, Discard };
@@ -225,6 +229,7 @@ private:
 
     // Map
     MapView mMapView {};
+    MapFile mMapFile;
     uint8_t mMapZoom = MapZoom::kDefault;
 };
 
