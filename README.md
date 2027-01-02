@@ -69,6 +69,44 @@ To build on it:
   give it to `RouteMap::setBackground()`.
 - **Zoom levels:** edit the table in `gui/model/MapZoom.hpp`, and the line widths with it.
 
+## Store description
+
+The text for the UNA Watch app store. Edit it here first, then paste it into the store.
+
+```text
+Follow a GPX route on your UNA Watch, and get a warning when you stray too far from it.
+
+FEATURES
+- Your route and the path you've walked, on a map that turns with you
+- Seven zoom levels, from 50 m to 5 km around you
+- A sound and vibration when you go off route, with the distance back to it. Choose a limit from 25 to 500 m, or turn it off.
+- Optional background map: ground coloured by height, with lakes, streams, roads and trails
+
+ADD A ROUTE
+1. Install HikeAstray, then connect your watch to a computer by USB.
+2. Copy your .gpx file to Apps/HikeAstray/Routes on the watch.
+3. Eject the watch, open HikeAstray and choose Route.
+
+ADD A MAP (OPTIONAL)
+1. On your computer, open https://dgarrett1-hue.github.io/HikeAstray-Maps/
+2. Choose your GPX file. Most maps take under a minute.
+3. Look at the preview, then download the .hmap file.
+4. Copy it to Apps/HikeAstray/Routes, next to your GPX file. The names must match: My hike.gpx and My hike.hmap.
+5. Open the route in HikeAstray, start your hike and go to the map page.
+
+It's free, and your GPX file is not uploaded. Without a map file, your route shows on a plain background.
+
+Maps can be wrong or out of date, so don't rely on your watch alone for navigation.
+
+ABOUT
+Based on the Hiking app in the UNA SDK and inspired by X-Trail (https://hybridx.club/una). I built it with Claude, from prompts.
+
+Source code: https://github.com/dgarrett1-hue/HikeAstray
+Map data © OpenStreetMap contributors
+
+HikeAstray is not made or endorsed by UNA Watch Ltd.
+```
+
 ## Building
 
 ```bash
